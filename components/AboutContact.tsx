@@ -20,12 +20,6 @@ export default function AboutContact() {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
-    if (!siteConfig.contact.email) {
-      setFormNotice(
-        "Your details are valid, but no inquiry email is configured. Add a contact email in data/site.ts before launch. Nothing was sent.",
-      );
-      return;
-    }
 
     const values = new FormData(form);
     const subject = `Property inquiry from ${String(values.get("name"))}`;
@@ -38,7 +32,9 @@ export default function AboutContact() {
       String(values.get("message")),
     ].join("\n");
     window.location.href = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setFormNotice("Your email app should open with a draft. Nothing has been sent yet.");
+    setFormNotice(
+      "Your email app should open with a draft. Review it and press Send there; this website has not sent an email.",
+    );
   }
 
   return (
@@ -46,12 +42,12 @@ export default function AboutContact() {
       <div className="about-top">
         <Reveal className="portrait-frame">
           <Image
-            src="/images/agent-portrait-placeholder.png"
-            alt="Portrait placeholder supplied with the project"
+            src="/images/agent-portrait.jpg"
+            alt="John Loyd Cañete, real estate professional affiliated with Filipino Homes"
             fill
             sizes="(max-width: 760px) 100vw, 36vw"
           />
-          <span className="portrait-note">Portrait placeholder</span>
+          <span className="portrait-note">John Loyd Cañete · Filipino Homes</span>
         </Reveal>
         <Reveal className="about-copy" delay={0.08}>
           <p className="eyebrow">
@@ -183,10 +179,11 @@ export default function AboutContact() {
               <textarea name="message" rows={3} required />
             </label>
             <button className="button button-dark form-submit" type="submit">
-              Send an inquiry <ArrowUpRight size={16} aria-hidden="true" />
+              Prepare email inquiry
+              <ArrowUpRight size={16} aria-hidden="true" />
             </button>
             <p className="form-disclaimer">
-              No inquiry service is connected yet. Submitting this form will not send your details.
+              Opens an email draft to {siteConfig.contact.email}; you will send it from your email app.
             </p>
             <p className="form-notice" role="status" aria-live="polite">
               {formNotice}
